@@ -1,0 +1,6 @@
+[submodule "Assignment-09-client"]
+	path = Assignment-09-client
+	url = https://github.com/junayedhasan302/Assignment-09-client.git
+[submodule "Assignment-09-server"]
+	path = Assignment-09-server
+	url = https://github.com/junayedhasan302/Assignment-09-server.git
