@@ -8,35 +8,35 @@
 ## 2. Color Tokens (`app/globals.css`)
 
 ### Light Theme
-| Token | Hex | Ingredient Inspiration |
+| Token | Hex | Role |
 | --- | --- | --- |
-| `--background` | `#FFF4E5` | Dough Cream |
-| `--foreground` | `#2D180E` | Roasted Crust / Espresso |
-| `--card` | `#FFFBF4` | Melted Mozzarella Cream |
-| `--muted` | `#FBE8D0` | Toasted Dough |
-| `--muted-foreground` | `#6B3A1E` | Oven Brown |
-| `--border` | `#EED3B3` | Golden Crust Border |
-| `--primary` | `#C94B16` | Burnt Orange / Tomato Sauce |
-| `--accent` | `#F47B20` | Pizza Orange |
+| `--background` | `#FAF7F2` | Warm Alabaster |
+| `--foreground` | `#181310` | Deep Espresso |
+| `--card` | `#FFFFFF` | Pure White Card |
+| `--muted` | `#F1ECE4` | Warm Stone |
+| `--muted-foreground` | `#6E5E54` | Oven Taupe |
+| `--border` | `#E7DFD5` | Subtle Crust Border |
+| `--primary` | `#DF461C` | Neapolitan Brick-Orange |
+| `--accent` | `#F59E0B` | Cheddar Amber |
 | `--crust` | `#D9A441` | Crust Gold |
-| `--basil` | `#3F7D33` | Basil Green |
+| `--basil` | `#2E6F40` | Fresh Basil |
 
 ### Dark Theme (`.dark`)
-| Token | Hex | Inspiration |
+| Token | Hex | Role |
 | --- | --- | --- |
-| `--background` | `#140D09` | Deep Oven Charcoal |
-| `--foreground` | `#FDF2E4` | Warm Cream Text |
-| `--card` | `#1F140E` | Roasted Oven Brown |
-| `--muted` | `#2D1D14` | Dark Crust |
-| `--muted-foreground` | `#D4B499` | Warm Wheat |
-| `--border` | `#3E281B` | Deep Crust Border |
-| `--primary` | `#E25F1B` | Glowing Pizza Orange |
-| `--accent` | `#F47B20` | Pizza Orange |
+| `--background` | `#110E0C` | Deep Charcoal |
+| `--foreground` | `#F8F4EE` | Warm Cream Text |
+| `--card` | `#1B1613` | Espresso Card |
+| `--muted` | `#261F1B` | Dark Roast |
+| `--muted-foreground` | `#B8ABA1` | Warm Taupe |
+| `--border` | `#332924` | Espresso Border |
+| `--primary` | `#F05A28` | Vibrant Brick-Orange |
+| `--accent` | `#F59E0B` | Cheddar Amber |
 
 ## 3. Typography (`app/layout.js`)
-- **Display Font (`--font-fredoka` / `.font-display`):** `Fredoka` (weights 500, 600, 700) — used for Hero headings, section headings, auth card titles, and the `PFP` / `P For Pizza` logo.
-- **UI & Body Font (`--font-jakarta` / `font-sans`):** `Plus Jakarta Sans` (weights 400–800) — used for subtitles, body copy, forms, buttons, navigation, and dashboard tables.
-- **Monospace (`--font-geist-mono`):** `Geist Mono`.
+- **Display Font (`--font-chewy` / `.font-display`):** `Chewy` — playful, hand-lettered pizza-shop display font for hero/section headings and the `P For Pizza` logo.
+- **UI & Body Font (`--font-jakarta` / `font-sans`):** `Plus Jakarta Sans` — clean, modern sans-serif for subtitles, body copy, forms, buttons, navigation, and dashboards.
+- **Interactive Hover Wipe (`.pfp-hover-wipe`):** Smooth left-to-right color sweep on headings and navigation links.
 
 ## 4. Signature Animations
 - **Hero Pizza (`components/hero/HeroPizzaAnimation.jsx`):** Layered SVG + Framer Motion composition. A 7-slice base pizza rotates continuously (`28s` linear loop) while a natural illustrated hand glides in from outside the composition, grabs the 8th slice from the center-to-rim slot, lifts it away, and resets smoothly. Respects `prefers-reduced-motion`.
