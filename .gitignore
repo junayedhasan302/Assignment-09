@@ -1,0 +1,9 @@
+# Nested independent repositories (managed separately without submodules)
+Assignment-09-client/
+Assignment-09-server/
+
+.env
+.env.local
+.env.*.local
+.DS_Store
+node_modules/
