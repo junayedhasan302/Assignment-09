@@ -1,61 +1,47 @@
-# PizzaHub — Requirements Checklist
+# P For Pizza (PFP) — Requirements Checklist
 
-Statuses: `Not Started` | `In Progress` | `Completed & Tested`
+Statuses: `Completed` | `Partially Completed` | `Pending` | `Not Applicable`
 
 ## 1. Project Setup & Architecture
-- [x] **Completed & Tested** — Separate `client` (Next.js App Router, JS) and `server` (Express.js) repositories
-- [x] **Completed & Tested** — `.env.example` files and `.gitignore` protecting secrets (`client/.env.example`, `server/.env.example`)
-- [x] **Completed & Tested** — MongoDB connection & 4 business collections (`users`, `menuItems`, `orders`, `transactions`) (`server/src/config/db.js`)
+- [x] **Completed** *(Deployed & Production Verified)* — Separate `Assignment-09-client` (Next.js App Router) and `Assignment-09-server` (Express.js) repositories linked as Git submodules.
+- [x] **Completed** *(Committed & Verified)* — `.env.example` files and `.gitignore` protecting secrets, `.env*`, and `.vercel`.
+- [x] **Completed** *(Production Verified)* — MongoDB Atlas connection & collections (`user`, `account`, `session`, `jwks`, `users`, `menuItems`, `orders`, `transactions`).
 
 ## 2. Authentication & Authorization (Better Auth + Express JWT)
-- [x] **In Progress** — Sign Up (`client/app/sign-up/page.jsx`, `client/lib/auth.js`) — Form, Zod validation, and Better Auth wired; requires live MongoDB & Google OAuth credentials for E2E test
-- [x] **In Progress** — Sign In (`client/app/sign-in/page.jsx`, `client/lib/auth.js`) — Email/Password + Google OAuth wired; requires live credentials for E2E test
-- [x] **Completed & Tested** — Immediate Navbar auth state update & session persistence (`client/components/providers/AppProviders.jsx`, `client/components/layout/Navbar.jsx`)
-- [x] **Completed & Tested** — Public registration blocks `admin` role; secure admin provisioning (`server/src/routes/users.js`, `server/scripts/seedAdmin.js`, tested in `server/tests/api.test.js`)
-- [x] **Completed & Tested** — Express JWT verification middleware (`server/src/middleware/auth.js`, tested in `server/tests/api.test.js`)
-- [x] **Completed & Tested** — Role-based middleware (`requireRole`, `loadCurrentUser`) returning 401/403 (`server/src/middleware/auth.js`, tested in `server/tests/api.test.js`)
-- [x] **Completed & Tested** — Resource ownership verification on update/delete/action endpoints (`server/src/routes/vendor.js`, `server/src/routes/orders.js`, tested in `server/tests/api.test.js`)
+- [x] **Completed** *(Production Verified)* — Email/Password Sign Up & Sign In (`client/app/sign-up/page.jsx`, `client/app/sign-in/page.jsx`, `client/lib/auth.js`).
+- [x] **Completed** *(Locally Tested & Deployed)* — Google OAuth & same-email account linking (`client/lib/auth.js`, 6/6 tests passing in `client/tests/auth-account-linking.test.js`; `requireLocalEmailVerified: false` trade-off documented).
+- [x] **Completed** *(Production Verified)* — Immediate Navbar auth state update & session persistence (`client/components/providers/AppProviders.jsx`, `client/components/layout/Navbar.jsx`).
+- [x] **Completed** *(Locally Tested & Deployed)* — Public registration blocks `admin` role; secure admin provisioning (`server/src/routes/users.js`, `server/scripts/seedAdmin.js`).
+- [x] **Completed** *(Production Verified)* — Express JWKS JWT verification (`server/src/middleware/auth.js`) and role/ownership middleware (`401`/`403`, tested in `server/tests/api.test.js`).
 
 ## 3. Public Website & UI/UX
-- [x] **Completed & Tested** — Pizza-themed design system (`client/app/globals.css`, `client/components/ui/*`, `client/components/layout/Footer.jsx`)
-- [x] **Completed & Tested** — Responsive Navbar & Footer (`client/components/layout/Navbar.jsx`, `client/components/layout/Footer.jsx`)
-- [x] **Completed & Tested** — Home Page (`client/app/page.jsx`, `server/src/routes/menu.js`)
-- [x] **Completed & Tested** — Browse Menu (`client/app/menu/page.jsx`, `server/src/routes/menu.js`)
-- [x] **Completed & Tested** — Item Details (`client/app/menu/[id]/page.jsx`)
-- [x] **Completed & Tested** — Custom 404 page & toast notifications (`client/app/not-found.jsx`, `sonner`)
+- [x] **Completed** *(Production Verified)* — Pizza-themed design system, responsive Navbar & Footer, custom 404 page, and toast notifications.
+- [x] **Completed** *(Production Verified)* — Home Page (`/`), Browse Menu (`/menu` with search/filters/pagination), and Private Item Details (`/menu/[id]`).
+- [x] **Completed** *(Production Verified)* — Direct route reload works across `/`, `/menu`, `/sign-in`, `/payment/success`, and `/dashboard/*`.
 
 ## 4. Vendor Dashboard (`/dashboard/vendor`)
-- [x] **Completed & Tested** — Overview (`client/app/dashboard/vendor/page.jsx`, `server/src/routes/stats.js`)
-- [x] **In Progress** — Add Menu Item with ImgBB upload (`client/app/dashboard/vendor/add-item/page.jsx`, `server/src/routes/upload.js`) — Requires `IMGBB_API_KEY` for live upload test
-- [x] **Completed & Tested** — Backend subscription limit enforcement (`server/src/routes/vendor.js`, tested in `server/tests/api.test.js`)
-- [x] **Completed & Tested** — My Menu Items (`client/app/dashboard/vendor/my-items/page.jsx`)
-- [x] **Completed & Tested** — Customer Orders (`client/app/dashboard/vendor/orders/page.jsx`, `server/src/routes/orders.js`)
-- [x] **Completed & Tested** — Subscription page (`client/app/dashboard/vendor/subscription/page.jsx`)
+- [x] **Completed** *(Deployed & Locally Tested)* — Overview, Add Menu Item with ImgBB upload (`client/app/dashboard/vendor/add-item/page.jsx`, `server/src/routes/upload.js`), and Free plan 3-item limit enforcement.
+- [x] **Completed** *(Deployed & Production Route Verified)* — My Menu Items (`client/app/dashboard/vendor/my-items/page.jsx`) with full item editing including adding/removing item images, availability toggle, and deletion.
+- [x] **Completed** *(Deployed & Locally Tested)* — Customer Orders management (`client/app/dashboard/vendor/orders/page.jsx`) & Subscription page (`client/app/dashboard/vendor/subscription/page.jsx`).
 
-## 5. Customer Dashboard (`/dashboard/customer`)
-- [x] **Completed & Tested** — Overview & My Orders (`client/app/dashboard/customer/page.jsx`, `server/src/routes/orders.js`)
-- [x] **Completed & Tested** — Cancel pending orders only (`server/src/routes/orders.js`, tested in `server/tests/api.test.js`)
+## 5. Customer & Admin Dashboards
+- [x] **Completed** *(Deployed & Locally Tested)* — Customer Dashboard (`/dashboard/customer`) with Order Status Timeline and pending-only order cancellation.
+- [x] **Completed** *(Deployed & Locally Tested)* — Admin Dashboard (`/dashboard/admin`), Manage Users, Manage Menu Items, and Read-Only Transactions.
 
-## 6. Admin Dashboard (`/dashboard/admin`)
-- [x] **Completed & Tested** — Overview (`client/app/dashboard/admin/page.jsx`, `server/src/routes/stats.js`)
-- [x] **Completed & Tested** — Manage Users (`client/app/dashboard/admin/users/page.jsx`, `server/src/routes/admin.js`)
-- [x] **Completed & Tested** — Manage Menu Items (`client/app/dashboard/admin/menu/page.jsx`, `server/src/routes/admin.js`)
-- [x] **Completed & Tested** — Read-only Transactions (`client/app/dashboard/admin/transactions/page.jsx`, `server/src/routes/admin.js`)
+## 6. Order Management System
+- [x] **Completed** *(Locally Tested & Deployed)* — Order creation, own-item prevention, duplicate active order prevention, date validation, and strict status transitions (`server/tests/api.test.js`).
 
-## 7. Order Management System
-- [x] **Completed & Tested** — Order creation, own-item prevention, duplicate active order prevention, strict status transitions (`server/src/routes/orders.js`, tested in `server/tests/api.test.js`)
+## 7. Stripe Subscription Payment
+- [x] **Completed** *(Locally Tested & Production Verified)* — Recurring Checkout (`mode: "subscription"` only, returns `503` if `STRIPE_PRICE_ID` missing) & `POST /api/subscriptions/verify-session` (`server/src/routes/subscriptions.js`, `client/app/payment/success/page.jsx`).
+- [ ] **Partially Completed** *(Locally Tested; External Production Config Pending)* — Stripe Webhook (`server/src/routes/webhooks.js`, `handleStripeEvent()` strictly enforces `session.mode === "subscription"` and passes unit/idempotency tests in `server/tests/api.test.js`; `STRIPE_WEBHOOK_SECRET` is not yet configured in Vercel `pforpizza-server`).
 
-## 8. Stripe Subscription Payment
-- [x] **In Progress** — Checkout Session (`server/src/routes/subscriptions.js`) & Payment Success/Cancel pages (`client/app/payment/*`) — Requires live Stripe test keys
-- [x] **Completed & Tested** — Verified Stripe Webhook & idempotency (`server/src/routes/webhooks.js`, tested in `server/tests/api.test.js`)
+## 8. Profile & Optional Features
+- [x] **Completed** *(Deployed & Locally Tested)* — Profile Settings (`/dashboard/profile`), Dark / Light Mode (`ThemeToggle`), and Order Status Timeline (`OrderTimeline`).
 
-## 9. Profile Management & Optional Features
-- [x] **Completed & Tested** — Profile Settings (`client/app/dashboard/profile/page.jsx`, `server/src/routes/users.js`)
-- [x] **Completed & Tested** — Optional Feature 1: Dark / Light Mode (`client/components/layout/ThemeToggle.jsx`, `client/app/globals.css`)
-- [x] **Completed & Tested** — Optional Feature 2: Order Status Timeline (`client/components/orders/OrderTimeline.jsx`, `server/src/routes/orders.js`)
-
-## 10. Testing, Git, Documentation & Deployment
-- [x] **Completed & Tested** — Automated backend tests (`server/tests/api.test.js` — 11/11 passing), client ESLint (`0 errors`), & production Next.js build (`npm run build` passing)
-- [ ] **In Progress** — Git commit history (Client: 10 commits so far, Server: 9 commits so far; target: 20+ Client, 12+ Server)
-- [x] **Completed & Tested** — Client & Server README files (`client/README.md`, `server/README.md`)
-- [ ] **Not Started** — Production deployment & live URL verification (awaiting hosting providers & credentials)
+## 9. Testing, Git, Documentation & Deployment
+- [x] **Completed** *(Verified)* — Server tests: **14/14 passing** (`npm test`); Client tests: **6/6 passing** (`npm test`); Client ESLint: **0 errors**; Client Next.js build: **21/21 routes built**.
+- [x] **Completed** *(Verified)* — Commit counts exceed assignment minimums (Client: 42+ commits vs 20+ target; Server: 22+ commits vs 12+ target).
+- [x] **Completed** *(Verified)* — Root `README.md` with deployed homepage screenshot (`docs/screenshots/homepage.png`), live URLs, architecture, setup, and API docs.
+- [x] **Completed** *(Production Verified)* — Live deployment on Vercel:
+  - Frontend: `https://pforpizza.vercel.app`
+  - Backend: `https://pforpizza-server.vercel.app`
