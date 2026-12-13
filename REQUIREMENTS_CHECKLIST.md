@@ -33,7 +33,7 @@ Statuses: `Completed` | `Partially Completed` | `Pending` | `Not Applicable`
 
 ## 7. Stripe Subscription Payment
 - [x] **Completed** *(Locally Tested & Production Verified)* — Recurring Checkout (`mode: "subscription"` only, returns `503` if `STRIPE_PRICE_ID` missing) & `POST /api/subscriptions/verify-session` (`server/src/routes/subscriptions.js`, `client/app/payment/success/page.jsx`).
-- [ ] **Partially Completed** *(Locally Tested; External Production Config Pending)* — Stripe Webhook (`server/src/routes/webhooks.js`, `handleStripeEvent()` strictly enforces `session.mode === "subscription"` and passes unit/idempotency tests in `server/tests/api.test.js`; `STRIPE_WEBHOOK_SECRET` is not yet configured in Vercel `pforpizza-server`).
+- [x] **Completed** *(Production Verified)* — Stripe Webhook (`https://pforpizza-server.vercel.app/api/webhooks/stripe`, `server/src/routes/webhooks.js`): verifies `stripe-signature` (rejects missing/invalid signatures with `400`), enforces `session.mode === "subscription"`, handles duplicates idempotently, and is production-verified for `checkout.session.completed`, `customer.subscription.updated`, `invoice.payment_succeeded`, `invoice.payment_failed`, and `customer.subscription.deleted`.
 
 ## 8. Profile & Optional Features
 - [x] **Completed** *(Deployed & Locally Tested)* — Profile Settings (`/dashboard/profile`), Dark / Light Mode (`ThemeToggle`), and Order Status Timeline (`OrderTimeline`).
